@@ -1,0 +1,7 @@
+language_model:
+  backend: grok
+  model: grok-4.7
+  max_output_tokens: 32000
+  effort: null
+  timeout_seconds: 600.0
+  max_retries: 2

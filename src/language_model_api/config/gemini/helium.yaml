@@ -1,0 +1,7 @@
+language_model:
+  backend: gemini
+  model: gemini-helium
+  max_output_tokens: 32000
+  effort: null
+  timeout_seconds: 600.0
+  max_retries: 2
