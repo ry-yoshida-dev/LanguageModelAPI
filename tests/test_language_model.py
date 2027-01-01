@@ -119,6 +119,7 @@ def test_broken_off_reply_is_an_error(
         (401, AuthenticationError),
         (403, AuthenticationError),
         (404, RequestError),
+        (408, ServiceError),
         (429, RateLimitError),
         (500, ServiceError),
         (503, ServiceError),

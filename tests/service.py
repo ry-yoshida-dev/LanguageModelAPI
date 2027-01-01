@@ -2,6 +2,7 @@ import json
 from collections.abc import Mapping, Sequence
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from threading import Thread
+from time import sleep
 from types import TracebackType
 from typing import Self
 
@@ -17,6 +18,7 @@ class Service:
 
     def __init__(self) -> None:
         self.status_code: int = 200
+        self.delay_seconds: float = 0.0
         self.events: Sequence[Json] = ()
         self.error: Json = {}
         self.requests: list[dict[str, object]] = []
@@ -35,6 +37,7 @@ class Service:
                     return
                 service.requests.append(json.loads(body))
                 service.headers.append({name.lower(): value for name, value in self.headers.items()})
+                sleep(service.delay_seconds)
                 if service.status_code != 200:
                     self._answer(service.status_code, service.error)
                     return
@@ -68,5 +71,9 @@ class Service:
     def __exit__(
         self, kind: type[BaseException] | None, error: BaseException | None, traceback: TracebackType | None
     ) -> None:
+        self.close()
+
+    def close(self) -> None:
+        """Refuse connections from now on."""
         self._server.shutdown()
         self._server.server_close()

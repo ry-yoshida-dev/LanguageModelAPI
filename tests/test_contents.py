@@ -150,6 +150,11 @@ def test_invalid_contents() -> None:
         Document(PDF, " ")
 
 
+def test_bytes_stay_out_of_the_representation() -> None:
+    assert repr(Image(PNG)) == "Image()"
+    assert repr(Document(PDF, "plan.pdf")) == "Document(name='plan.pdf')"
+
+
 def test_contents_of_the_wrong_role() -> None:
     call = ToolCall("call_1", "weather", {})
     with pytest.raises(ValueError, match="user cannot hold a ToolCall"):
