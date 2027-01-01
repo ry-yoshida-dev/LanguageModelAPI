@@ -144,6 +144,9 @@ def test_invalid_contents() -> None:
         Text(" \n")
     with pytest.raises(ValueError, match="must be a JPEG"):
         Image(PDF)
+    with pytest.raises(ValueError, match="must be a JPEG"):
+        # A sound file, in the same container as WebP.
+        Image(b"RIFF\x00\x00\x00\x00WAVEfmt ")
     with pytest.raises(ValueError, match="PDF"):
         Document(PNG)
     with pytest.raises(ValueError, match="name"):
