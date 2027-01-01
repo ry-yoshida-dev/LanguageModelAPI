@@ -18,6 +18,7 @@ from language_model_api import (
     ToolCall,
     ToolResult,
 )
+from language_model_api.conversation.model_output import ModelOutput
 
 PNG = b"\x89PNG\r\n\x1a\n"
 PDF = b"%PDF-1.7"
@@ -156,6 +157,13 @@ def test_invalid_contents() -> None:
 def test_bytes_stay_out_of_the_representation() -> None:
     assert repr(Image(PNG)) == "Image()"
     assert repr(Document(PDF, "plan.pdf")) == "Document(name='plan.pdf')"
+
+
+def test_raw_output_stays_out_of_the_representation() -> None:
+    output = ModelOutput(Backend.CLAUDE, "m", ({"type": "thinking", "signature": "abc"},))
+    message = Message(Role.ASSISTANT, (Text("Hi"),), output)
+    assert repr(message) == repr(Message.assistant("Hi"))
+    assert message != Message.assistant("Hi")
 
 
 def test_contents_of_the_wrong_role() -> None:
